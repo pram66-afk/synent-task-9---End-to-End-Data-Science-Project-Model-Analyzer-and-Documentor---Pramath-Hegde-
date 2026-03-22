@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn
+xgboost
+plotly
+pylatex
+jinja2
+python-multipart
+openpyxl
+matplotlib
+seaborn
+pdfkit
+google-generativeai
+python-dotenv
+fpdf2
