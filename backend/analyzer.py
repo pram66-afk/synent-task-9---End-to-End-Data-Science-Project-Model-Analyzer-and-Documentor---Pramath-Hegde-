@@ -18,15 +18,14 @@ class ModelAnalyzer:
         self.results = {}
 
     def run_analysis(self):
-        # 1. Automated EDA
+       
         eda_summary = self._get_eda_summary()
         self.results['eda'] = eda_summary
         
-        # 2. Preprocessing
+
         X, y = self._preprocess_data()
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-        # 3. Enhanced Modeling Suite
         models = [
             ("Linear Regression", LinearRegression()),
             ("Ridge Regression", Ridge()),
@@ -61,10 +60,9 @@ class ModelAnalyzer:
 
         self.results['models'] = model_results
         
-        # 4. Inferred Selection: Sort by R2 descending
         sorted_results = sorted(model_results, key=lambda x: x['R2'], reverse=True)
         self.results['best_fit_model'] = sorted_results[0]
-        self.results['runner_ups'] = sorted_results[1:5] # Top 4 runner-ups
+        self.results['runner_ups'] = sorted_results[1:5] 
         
         return self.results
 
@@ -82,10 +80,9 @@ class ModelAnalyzer:
         return summary
 
     def _preprocess_data(self):
-        # Automated preprocessing
-        df = self.df.copy()
         
-        # Impute missing values
+        df = self.df.copy()
+      
         num_cols = df.select_dtypes(include=[np.number]).columns
         cat_cols = df.select_dtypes(exclude=[np.number]).columns
         
@@ -97,24 +94,21 @@ class ModelAnalyzer:
         if len(cat_cols) > 0:
             df[cat_cols] = cat_imputer.fit_transform(df[cat_cols])
             
-        # Label Encoding
+   
         for col in cat_cols:
             le = LabelEncoder()
             df[col] = le.fit_transform(df[col].astype(str))
             
-        # Target Selection (Simple: assume last column is target)
+      
         target_col = df.columns[-1]
         y = df[target_col]
         X = df.drop(target_col, axis=1)
         
-        # Scaling
         scaler = StandardScaler()
         X = scaler.fit_transform(X)
         
         return X, y
 
     def _calculate_mard(self, y_true, y_pred):
-        # Mean Absolute Relative Difference (MARD)
-        # Avoid division by zero
         mask = y_true != 0
         return np.mean(np.abs((y_true[mask] - y_pred[mask]) / y_true[mask]))
